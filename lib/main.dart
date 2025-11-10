@@ -1,4 +1,5 @@
 
+import 'package:blog_post_app/core/service/routes/app_routes.dart';
 import 'package:blog_post_app/features/presentation/provider/blog_provider.dart';
 import 'package:blog_post_app/features/presentation/screens/user/update_password_screen.dart';
 import 'package:blog_post_app/features/presentation/screens/user/update_profile_screen.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 void main() {
   runApp ( DevicePreview(
     enabled: !kReleaseMode,
@@ -30,11 +32,13 @@ class MainApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_)=> BlogProvider())
       ],
-      child: MaterialApp(
+      child: MaterialApp.router(
       
         
+         routerConfig: router,
       
         debugShowCheckedModeBanner: false,
+        
         
         theme: ThemeData(
           brightness: Brightness.dark,
@@ -47,7 +51,6 @@ class MainApp extends StatelessWidget {
         // ignore: deprecated_member_use
         useInheritedMediaQuery: true,
         builder: DevicePreview.appBuilder,
-        home: UpdatePasswordScreen()
         ),
     );
   }

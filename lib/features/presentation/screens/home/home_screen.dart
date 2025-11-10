@@ -3,10 +3,11 @@ import 'package:blog_post_app/features/authentication/data/model/data_model.dart
 import 'package:blog_post_app/features/presentation/provider/blog_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/src/route.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
-    const HomeScreen({super.key,});
+    const HomeScreen({super.key, required StatefulNavigationShell navigationShell,});
 
     
   @override
